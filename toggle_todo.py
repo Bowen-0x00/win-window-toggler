@@ -30,7 +30,12 @@ def toggle_window_visibility(window_title):
         user32.SetForegroundWindow(hwnd)
 
 if __name__ == "__main__":
-    # Define the target window title here
-    TARGET_TITLE = "Todo清单"
+    # Check if a window title was passed as a command-line argument
+    if len(sys.argv) < 2:
+        print("Usage: pythonw toggle_window.py \"<Window Title>\"")
+        sys.exit(1)
+        
+    # Join all arguments in case the title contains unquoted spaces
+    target_title = " ".join(sys.argv[1:])
     
-    toggle_window_visibility(TARGET_TITLE)
+    toggle_window_visibility(target_title)
